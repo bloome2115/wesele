@@ -16,6 +16,7 @@ MAP = {
     20: ('monogram', 640, 90), 21: ('wieza_wisnie', 640, 72), 22: ('tort', 640, 72),
     23: ('bukiet_1', 640, 70), 24: ('bukiet_2', 640, 70),
     2: ('kieliszek', 480, 85), 5: ('butelka', 360, 85),
+    27: ('dzwonek', 400, 80), 28: ('parasol', 640, 75), 29: ('sznurek', 1100, 75),
 }
 ONLY = {int(x) for x in sys.argv[3:]}  # opcjonalnie: tylko wybrane numery
 KEEP_ALPHA = {'monogram', 'kieliszek', 'butelka'}  # obracane / nakładane na linię

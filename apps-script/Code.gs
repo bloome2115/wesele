@@ -8,7 +8,7 @@
  * potem sprawdź …/exec?action=rsvpVersion (musi pokazać aktualne RSVP_VERSION).
  */
 
-const RSVP_VERSION = '2026-10-08b';
+const RSVP_VERSION = '2026-12-10';
 const SHEET = 'Goście';
 const HEADERS = ['ID', 'Zaproszenie', 'Imię', 'Nazwisko', 'Typ', 'Obecność', 'Menu', 'Alergie',
   'Transport', 'Skąd/dokąd', 'Nocleg', 'Uwagi', 'Wypełnił(a)', 'Ostatnia zmiana'];
@@ -55,8 +55,9 @@ function setup() {
     ['Menu tradycyjne', f('COUNTIFS', g + 'F2:F', '"Tak"', g + 'G2:G', '"Tradycyjne"')],
     ['Menu wegetariańskie', f('COUNTIFS', g + 'F2:F', '"Tak"', g + 'G2:G', '"Wegetariańskie"')],
     ['Menu wegańskie', f('COUNTIFS', g + 'F2:F', '"Tak"', g + 'G2:G', '"Wegańskie"')],
-    ['Potrzebny transport', f('COUNTIFS', g + 'F2:F', '"Tak"', g + 'I2:I', '"<>Nie potrzebuję"', g + 'I2:I', '"<>"')],
-    ['Potrzebny nocleg', f('COUNTIFS', g + 'F2:F', '"Tak"', g + 'K2:K', '"Tak, potrzebuję noclegu"')],
+    // Odpowiedzi „Tak…” — liczymy po początku tekstu, żeby zmiana etykiety na stronie nie psuła podsumowania
+    ['Powrót busem do Lublina', f('COUNTIFS', g + 'F2:F', '"Tak"', g + 'I2:I', '"Tak*"')],
+    ['Pomoc z noclegiem', f('COUNTIFS', g + 'F2:F', '"Tak"', g + 'K2:K', '"Tak*"')],
     ['Zgłoszone alergie', f('COUNTIFS', g + 'F2:F', '"Tak"', g + 'H2:H', '"<>"')],
   ];
   // Pułapka: separator argumentów w formułach zależy od ustawień regionalnych arkusza

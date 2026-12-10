@@ -148,6 +148,9 @@ a{color:var(--wine);text-underline-offset:3px;text-decoration-thickness:1px}
 .dress{max-width:36ch;margin:0 auto;font-size:1.3rem;line-height:1.55}
 .palette{--d:clamp(38px,11vw,66px);list-style:none;margin:36px auto 0;padding:0 0 0 calc(var(--d) * .24);display:flex;justify-content:center}
 .palette li{width:var(--d);aspect-ratio:1;border-radius:50%;background:var(--c);margin-left:calc(var(--d) * -.24);position:relative}
+.palnote{display:flex;align-items:flex-start;justify-content:center;gap:6px;margin:14px auto 0;font-family:var(--f-script);color:var(--wine);font-size:clamp(1.45rem,6vw,1.75rem);line-height:1.05;text-align:left}
+.palnote svg{width:40px;flex:none;margin-top:-4px;fill:none;stroke:var(--wine);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.palnote small{font-size:.72em;color:var(--muted)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ---------- plan dnia: tekst nałożony na rysunek strużki szampana (Canva 25) ---------- */
@@ -171,6 +174,12 @@ a{color:var(--wine);text-underline-offset:3px;text-decoration-thickness:1px}
 
 /* ---------- dojazd i nocleg ---------- */
 .info{display:grid;gap:8px;justify-items:center;max-width:36ch;margin:0 auto}
+.info img.bell{width:min(150px,40%);margin:34px 0 4px}
+/* ---------- prezenty ---------- */
+.gift-a{width:min(260px,66%);margin:0 auto 8px}
+.gifts .bleed{margin-bottom:10px}
+.gift-txt{max-width:30ch;margin:0 auto;font-size:clamp(1.25rem,5vw,1.42rem);line-height:1.5}
+.pick{display:inline-block;font-family:var(--f-display);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--paper);background:var(--muted);padding:3px 10px;margin:0 0 18px} /* tymczasowe — usunąć po wyborze */
 .info img.bus{width:min(280px,82%);margin-bottom:8px}
 .info h3{margin:6px 0 0}
 .info p{margin:0}
@@ -218,7 +227,11 @@ textarea{min-height:80px;resize:vertical;border:1px solid rgba(44,27,30,.2);padd
 .linkbtn{background:none;border:0;color:var(--wine);font:inherit;font-style:italic;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:0}
 
 /* ---------- kontakt + finał ---------- */
-.phone{font-family:var(--f-display);font-size:1.5rem;letter-spacing:.04em;margin:6px 0 14px;font-variant-numeric:lining-nums}
+.contacts{display:grid;gap:34px;justify-content:center;margin-top:8px}
+@media (min-width:520px){.contacts{grid-template-columns:auto auto;gap:48px}}
+.person{display:grid;justify-items:center}
+.who{font-family:var(--f-script);color:var(--wine);font-size:2rem;line-height:1;margin:0}
+.phone{font-family:var(--f-display);font-size:1.4rem;letter-spacing:.04em;margin:6px 0 14px;font-variant-numeric:lining-nums}
 .phone a{color:var(--ink);text-decoration:none}
 .finale{padding:10px 0 70px;text-align:center}
 .finale .scene{width:100%}
@@ -276,14 +289,15 @@ textarea{min-height:80px;resize:vertical;border:1px solid rgba(44,27,30,.2);padd
     <p class="mood rv">Świętujemy w sielskim stylu — w klimatycznej stodole, blisko natury i z dużą dawką swobody.</p>
     <div class="rv" style="margin-top:44px">
       <p class="eyebrow">Miejsce</p>
-      <h2 class="script">Lipniak</h2>
-      <p class="addr">Lipniak 8 · Krzczonów</p>
+      <h2 class="script">Lipniak 8</h2>
+      <p class="addr">Krzczonów</p>
       <p class="place-note">Ceremonia i przyjęcie odbywają się w tym samym miejscu.</p>
       <p style="margin:26px 0 0"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Lipniak%208%2C%20Krzczon%C3%B3w" target="_blank" rel="noopener">Pokaż na mapie</a></p>
     </div>
     <img class="scene bleed rvi" src="assets/img/stodola.webp" alt="Rysunek: stodoła z zadaszonym tarasem wśród łąki" width="1000" height="871" loading="lazy">
     <p class="dress rv">Wybierzcie stroje, w których będziecie czuć się pięknie i komfortowo, pamiętając, że część uroczystości i zabawy odbędzie się na świeżym powietrzu.</p>
-    <ul class="palette rv" id="palette" aria-label="Przykładowa paleta kolorów strojów"></ul>
+    <ul class="palette rv" id="palette" aria-label="Nasze propozycje kolorów strojów"></ul>
+    <p class="palnote rv"><svg viewBox="0 0 46 34" aria-hidden="true"><path d="M42 30C30 31 17 26 12 15C10 11 9 7 9 3"/><path d="M3 9L9 2.5L14.5 9.5"/></svg><span>nasze propozycje kolorów<br><small>inspiracja, nie obowiązek</small></span></p>
   </section>
 
   <div class="rule"><img src="assets/img/monogram.webp" alt=""></div>
@@ -305,10 +319,31 @@ textarea{min-height:80px;resize:vertical;border:1px solid rgba(44,27,30,.2);padd
     </div>
     <div class="info">
       <img class="bus scene rvi" src="assets/img/bus.webp" alt="" width="640" height="394" loading="lazy">
-      <h3>Transport</h3>
-      <p>Jeśli potrzebujecie dojazdu lub powrotu, zaznaczcie to w formularzu. Szczegóły prześlemy przed ślubem.</p>
-      <h3 style="margin-top:30px">Nocleg</h3>
-      <p>Chcecie zostać na noc? Dajcie znać w formularzu, a pomożemy znaleźć miejsce w okolicy.</p>
+      <h3>Dojazd</h3>
+      <p>Na miejsce dojeżdżacie we własnym zakresie — na miejscu czeka duży parking.</p>
+      <h3 style="margin-top:30px">Powrót</h3>
+      <p>Po weselu organizujemy transport powrotny do centrum Lublina. Jeśli chcecie z niego skorzystać, zaznaczcie to w formularzu.</p>
+      <img class="bell scene rvi" src="assets/img/dzwonek.webp" alt="" width="400" height="266" loading="lazy">
+      <h3>Nocleg</h3>
+      <p>Chcecie zostać na noc? Chętnie pomożemy znaleźć i zarezerwować nocleg w okolicy.</p>
+    </div>
+  </section>
+
+  <!-- ============ PREZENTY — DWIE WERSJE DO WYBORU (A: parasol, B: sznurek z praniem) ============ -->
+  <section class="sec gifts" id="prezenty" style="padding-top:20px">
+    <p class="pick">wersja A</p>
+    <img class="gift-a scene rvi" src="assets/img/parasol.webp" alt="" width="640" height="691" loading="lazy">
+    <div class="rv">
+      <h2 class="script">Prezenty</h2>
+      <p class="gift-txt">Zamiast tradycyjnych prezentów z przyjemnością przyjmiemy wsparcie na naszą wspólną podróż poślubną.</p>
+    </div>
+  </section>
+  <section class="sec gifts" style="padding-top:20px">
+    <p class="pick">wersja B</p>
+    <img class="bleed scene rvi" src="assets/img/sznurek.webp" alt="" width="1100" height="480" loading="lazy">
+    <div class="rv">
+      <h2 class="script">Prezenty</h2>
+      <p class="gift-txt">Zamiast tradycyjnych prezentów z przyjemnością przyjmiemy wsparcie na naszą wspólną podróż poślubną.</p>
     </div>
   </section>
 
@@ -333,8 +368,10 @@ textarea{min-height:80px;resize:vertical;border:1px solid rgba(44,27,30,.2);padd
     <div class="rv">
       <p class="eyebrow">Kontakt</p>
       <h2 class="script">Pytania?</h2>
-      <p class="phone"><a href="tel:+48790744200" id="phone">+48 790 744 200</a></p>
-      <button class="btn ghost" id="copyPhone" type="button">Skopiuj numer</button>
+      <div class="contacts">
+        <div class="person"><p class="who">Zuzia</p><p class="phone"><a href="tel:+48785071727">+48 785 071 727</a></p><button class="btn ghost copy" type="button">Skopiuj numer</button></div>
+        <div class="person"><p class="who">Daniel</p><p class="phone"><a href="tel:+48790744200">+48 790 744 200</a></p><button class="btn ghost copy" type="button">Skopiuj numer</button></div>
+      </div>
     </div>
   </section>
 
@@ -452,12 +489,12 @@ $("#timeline").innerHTML = CONFIG.schedule.map((s, i) => {
 }).join("");
 
 /* ---------- kopiowanie numeru ---------- */
-$("#copyPhone").addEventListener("click", async e => {
-  const b = e.currentTarget, num = $("#phone").textContent;
+document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", async () => {
+  const el = b.previousElementSibling, num = el.textContent.trim();
   try { await navigator.clipboard.writeText(num); b.textContent = "Skopiowano"; }
-  catch { const r = document.createRange(); r.selectNodeContents($("#phone")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Zaznaczono — skopiuj"; }
+  catch { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Zaznaczono — skopiuj"; }
   setTimeout(() => b.textContent = "Skopiuj numer", 2200);
-});
+}));
 
 /* ---------- ujawnianie przy przewijaniu ---------- */
 if ("IntersectionObserver" in window && !reduce){
@@ -574,9 +611,8 @@ function renderForm(id){
         ${isPlus(m) ? `<div class="field"><label for="pName">Imię i nazwisko osoby towarzyszącej</label><input type="text" id="pName" value="${esc((m.first || m.last) ? nameOf(m) : "")}"></div>` : ""}
         ${choiceGroup("menu", "Menu", ["Tradycyjne","Wegetariańskie","Wegańskie"], a.menu)}
         <div class="field"><label for="allergies">Alergie lub nietolerancje pokarmowe</label><input type="text" id="allergies" placeholder="np. orzechy, laktoza (puste, jeśli brak)" value="${esc(a.allergies || "")}"></div>
-        ${choiceGroup("transport", "Transport", ["Nie potrzebuję","Dojazd na wesele","Powrót po weselu","W obie strony"], a.transport)}
-        <div class="field" id="fromWrap"><label for="from">Skąd potrzebny dojazd / dokąd powrót?</label><input type="text" id="from" placeholder="np. Lublin, dworzec" value="${esc(a.from || "")}"></div>
-        ${choiceGroup("lodging", "Nocleg", ["Nie potrzebuję","Tak, potrzebuję noclegu"], a.lodging)}
+        ${choiceGroup("transport", "Powrót busem do centrum Lublina", ["Nie, dziękuję","Tak, wracam busem"], a.transport)}
+        ${choiceGroup("lodging", "Pomoc w rezerwacji noclegu", ["Nie potrzebuję","Tak, poproszę o pomoc"], a.lodging)}
       </div>
       <div class="field"><label for="notes">Wiadomość lub uwagi (opcjonalnie)</label><textarea id="notes">${esc(a.notes || "")}</textarea></div>
       <p class="err" id="gErr"></p>
@@ -587,8 +623,6 @@ function renderForm(id){
   const sync = () => {
     const att = f.querySelector("input[name=attending]:checked")?.value;
     $("#yesPart").hidden = att !== "Tak";
-    const tr = f.querySelector("input[name=transport]:checked")?.value;
-    $("#fromWrap").hidden = !tr || tr === "Nie potrzebuję";
   };
   f.addEventListener("change", sync); sync();
   $("#gSkip")?.addEventListener("click", next);
@@ -600,11 +634,10 @@ function renderForm(id){
     if (!answers.attending) return err("Zaznacz, czy " + (me ? "będziesz" : "ta osoba będzie") + " z nami.");
     const payload = { invitation:S.inv, id:m.id, filledBy: nameOf(self()) };
     if (answers.attending === "Tak"){
-      Object.assign(answers, { menu:val("menu"), allergies:$("#allergies").value.trim(), transport:val("transport"), from:$("#from").value.trim(), lodging:val("lodging") });
+      Object.assign(answers, { menu:val("menu"), allergies:$("#allergies").value.trim(), transport:val("transport"), from:"", lodging:val("lodging") });
       if (!answers.menu) return err("Wybierz menu.");
-      if (!answers.transport) return err("Zaznacz, czy potrzebny jest transport.");
-      if (!answers.lodging) return err("Zaznacz, czy potrzebny jest nocleg.");
-      if (answers.transport === "Nie potrzebuję") answers.from = "";
+      if (!answers.transport) return err("Zaznacz, czy wracasz busem do Lublina.");
+      if (!answers.lodging) return err("Zaznacz, czy potrzebujesz pomocy z noclegiem.");
       if (isPlus(m)){
         const pn = $("#pName").value.trim().split(/\s+/);
         if (pn.length < 2) return err("Wpisz imię i nazwisko osoby towarzyszącej.");
@@ -652,7 +685,7 @@ function renderSummary(){
     const a = m.answers;
     if (!a) return `<span class="det">Brak odpowiedzi</span>`;
     if (a.attending !== "Tak") return `<span class="det">Nie będzie z nami</span>`;
-    const bits = [a.menu, a.allergies && ("alergie: " + a.allergies), a.transport !== "Nie potrzebuję" && ("transport: " + a.transport.toLowerCase() + (a.from ? " (" + a.from + ")" : "")), a.lodging !== "Nie potrzebuję" && "nocleg"].filter(Boolean);
+    const bits = [a.menu, a.allergies && ("alergie: " + a.allergies), /^Tak/.test(a.transport) && "powrót busem do Lublina", /^Tak/.test(a.lodging) && "pomoc z noclegiem"].filter(Boolean);
     return `<span class="det">Będzie · ${esc(bits.join(" · "))}</span>`;
   };
   view.innerHTML = `
