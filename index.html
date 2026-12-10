@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Zuzia & Daniel</title>
-<meta name="description" content="Zaproszenie na ślub Zuzi i Daniela — miejsce, plan dnia, dojazd, nocleg i potwierdzenie obecności.">
-<meta property="og:title" content="Zuzia & Daniel — zaproszenie na ślub">
+<meta name="description" content="Zaproszenie na ślub Zuzi i Daniela: miejsce, plan dnia, dojazd, nocleg i potwierdzenie obecności.">
+<meta property="og:title" content="Zuzia & Daniel · zaproszenie na ślub">
 <meta property="og:description" content="Lipniak 8, Krzczonów · godz. 17:00. Potwierdźcie obecność na stronie.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#7A2434">
@@ -68,7 +68,8 @@ a{color:var(--wine);text-underline-offset:3px;text-decoration-thickness:1px}
 .hero{padding:64px 24px 0;text-align:center}
 .tagline{font-family:var(--f-script);color:var(--wine);font-size:clamp(2.6rem,11vw,3.6rem);line-height:1.05;margin:0}
 .names{margin:30px 0 0;font-family:var(--f-display);font-weight:400;text-transform:uppercase;letter-spacing:.08em;font-size:clamp(3rem,14vw,4.4rem);line-height:1.08;display:grid;justify-items:center}
-.names .amp{color:var(--wine);margin:.02em 0}
+.names .amp{margin:.02em 0}
+p,li{text-wrap:pretty}
 .hdate{font-family:var(--f-display);letter-spacing:.12em;font-size:clamp(1.35rem,5.6vw,1.7rem);margin:26px 0 0;display:flex;justify-content:center;gap:.8em;font-variant-numeric:lining-nums tabular-nums}
 .hdate i{font-style:normal;color:var(--wine)}
 .hmeta{margin:8px 0 0;color:var(--ink);font-size:clamp(1.1rem,4.4vw,1.3rem);text-wrap:balance}
@@ -281,7 +282,7 @@ textarea{min-height:80px;resize:vertical;border:1px solid rgba(44,27,30,.2);padd
 
   <!-- ============ KLIMAT I STROJE ============ -->
   <section class="sec" id="klimat">
-    <p class="mood rv">Świętujemy w sielskim stylu — w klimatycznej stodole, blisko natury i z dużą dawką swobody.</p>
+    <p class="mood rv">Świętujemy w sielskim stylu, w klimatycznej stodole, blisko natury i z dużą dawką swobody.</p>
     <div class="rv" style="margin-top:44px">
       <p class="eyebrow">Miejsce</p>
       <h2 class="script">Lipniak 8</h2>
@@ -314,7 +315,7 @@ textarea{min-height:80px;resize:vertical;border:1px solid rgba(44,27,30,.2);padd
     <div class="info">
       <img class="bus scene rvi" src="assets/img/bus.webp" alt="" width="640" height="396" loading="lazy">
       <h3>Dojazd</h3>
-      <p>Na miejsce dojeżdżacie we własnym zakresie — na miejscu czeka duży parking.</p>
+      <p>Dojeżdżacie we własnym zakresie, a na miejscu czeka na Was duży parking.</p>
       <h3 style="margin-top:30px">Powrót</h3>
       <p>Po weselu organizujemy transport powrotny do centrum Lublina. Jeśli chcecie z niego skorzystać, zaznaczcie to w formularzu.</p>
       <img class="bell scene rvi" src="assets/img/dzwonek.webp" alt="" width="400" height="253" loading="lazy">
@@ -328,7 +329,7 @@ textarea{min-height:80px;resize:vertical;border:1px solid rgba(44,27,30,.2);padd
     <img class="gift-a scene rvi" src="assets/img/parasol.webp" alt="" width="640" height="691" loading="lazy">
     <div class="rv">
       <h2 class="script">Pakujemy walizki!</h2>
-      <p class="gift-txt">Najważniejsze, że będziecie z nami. A jeśli chcecie dorzucić coś od siebie — zbieramy na wspólną podróż poślubną. Koperta zmieści się w walizce lepiej niż serwis obiadowy.</p>
+      <p class="gift-txt">Najważniejsze, że będziecie z nami. A jeśli chcecie dorzucić coś od siebie, zbieramy na wspólną podróż poślubną. Koperta zmieści się w walizce lepiej niż serwis obiadowy.</p>
     </div>
   </section>
 
@@ -438,7 +439,7 @@ $("#calYear").textContent = Y;
   for (let d = 1; d <= len; d++){
     const col = (first + d - 1) % 7;
     if (d === D){
-      h += `<div class="d hit" aria-label="${d} ${MONTHS_GEN[M-1]} — nasz ślub">${d}<svg viewBox="0 0 60 50" aria-hidden="true">
+      h += `<div class="d hit" aria-label="${d} ${MONTHS_GEN[M-1]}, nasz ślub">${d}<svg viewBox="0 0 60 50" aria-hidden="true">
         <path class="ring" pathLength="1" d="M36 6.5C49 5 57.5 14 56.5 26C55.5 38.5 43 46 29 45.5C15 45 5.5 36.5 6 24.5C6.5 13 16 5.5 28.5 4.5C35 4 41.5 6 45.5 9.5"/></svg></div>`;
     } else h += `<div class="d${col > 4 ? " we" : ""}">${d}</div>`;
   }
@@ -476,7 +477,7 @@ $("#timeline").innerHTML = CONFIG.schedule.map((s, i) => {
 document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", async () => {
   const el = b.previousElementSibling, num = el.textContent.trim();
   try { await navigator.clipboard.writeText(num); b.textContent = "Skopiowano"; }
-  catch { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Zaznaczono — skopiuj"; }
+  catch { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Zaznaczono, skopiuj"; }
   setTimeout(() => b.textContent = "Skopiuj numer", 2200);
 }));
 
@@ -684,6 +685,18 @@ function renderSummary(){
 }
 
 renderLookup();
+
+/* Polska typografia: jednoliterowe spójniki i przyimki (a, i, o, u, w, z) nie zostają na końcu wiersza.
+   Działa też na treści dopisywane później (plan dnia, formularz RSVP). */
+(function(){
+  const RE = /(?<=^|[\s\u00A0(„])([aiouwzAIOUWZ]) /g, SKIP = /^(SCRIPT|STYLE|TEXTAREA|INPUT)$/;
+  const fix = root => {
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => SKIP.test(n.parentNode.nodeName) ? 2 : 1 });
+    for (let n; (n = w.nextNode());) { const v = n.nodeValue.replace(RE, "$1\u00A0"); if (v !== n.nodeValue) n.nodeValue = v; }
+  };
+  fix(document.body);
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => (n.nodeType === 1 || n.nodeType === 3) && fix(n.nodeType === 3 ? n.parentNode : n)))).observe(document.body, { childList: true, subtree: true });
+})();
 </script>
 </body>
 </html>
