@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#7A2434">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Marck+Script&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=EB+Garamond:wght@400;500&family=Marck+Script&display=swap">
 <style>
 /* Układ: jedna „kartka zaproszenia” (~600 px) na lnianym tle. Ilustracje to wyłącznie rysunki z Lipniaka
    (sceny w łukowych „oknach” lub na całą szerokość) + monogram z wisienkami. Jedno winne pasmo (odliczanie + kalendarz).
@@ -57,9 +57,6 @@ a{color:var(--wine);text-underline-offset:3px;text-decoration-thickness:1px}
 .script{font-family:var(--f-script);font-weight:400;color:var(--wine);font-size:clamp(2.6rem,11vw,3.4rem);line-height:1.05;margin:.1em 0 .35em}
 .lead{max-width:34ch;margin:0 auto;font-size:1.2rem}
 .muted{color:var(--muted)}
-.rule{display:flex;align-items:center;justify-content:center;gap:16px;margin:0 auto;padding:6px 0}
-.rule::before,.rule::after{content:"";height:1px;width:80px;background:var(--line)}
-.rule img{width:46px}
 
 /* łukowe „okno” na scenę */
 .arch-w{position:relative;padding:8px;margin:0 auto}
@@ -69,12 +66,12 @@ a{color:var(--wine);text-underline-offset:3px;text-decoration-thickness:1px}
 
 /* ---------- hero ---------- */
 .hero{padding:64px 24px 0;text-align:center}
-.tagline{font-family:var(--f-script);color:var(--wine);font-size:clamp(3rem,13vw,4.2rem);line-height:1.05;margin:0}
-.names{margin:18px 0 0;font-family:var(--f-display);font-weight:400;text-transform:uppercase;letter-spacing:.08em;font-size:clamp(3rem,14vw,4.4rem);line-height:1.08;display:grid;justify-items:center}
-.names .amp{font-family:var(--f-script);text-transform:none;letter-spacing:0;color:var(--wine);font-size:1.2em;line-height:.85;margin:.04em 0}
+.tagline{font-family:var(--f-script);color:var(--wine);font-size:clamp(2.6rem,11vw,3.6rem);line-height:1.05;margin:0}
+.names{margin:30px 0 0;font-family:var(--f-display);font-weight:400;text-transform:uppercase;letter-spacing:.08em;font-size:clamp(3rem,14vw,4.4rem);line-height:1.08;display:grid;justify-items:center}
+.names .amp{color:var(--wine);margin:.02em 0}
 .hdate{font-family:var(--f-display);letter-spacing:.12em;font-size:clamp(1.35rem,5.6vw,1.7rem);margin:26px 0 0;display:flex;justify-content:center;gap:.8em;font-variant-numeric:lining-nums tabular-nums}
 .hdate i{font-style:normal;color:var(--wine)}
-.hmeta{margin:6px 0 0;font-style:italic;color:var(--muted);font-size:clamp(1.1rem,4.4vw,1.3rem);text-wrap:balance}
+.hmeta{margin:8px 0 0;color:var(--ink);font-size:clamp(1.1rem,4.4vw,1.3rem);text-wrap:balance}
 /* ilustracja od krawędzi do krawędzi kartki */
 .bleed{width:calc(100% + 2 * var(--g,24px));max-width:none;margin-inline:calc(-1 * var(--g,24px))}
 .hero .bleed{margin-top:44px}
@@ -117,7 +114,7 @@ a{color:var(--wine);text-underline-offset:3px;text-decoration-thickness:1px}
 .cal .yr{font-family:var(--f-display);font-size:.9rem;letter-spacing:.2em;color:var(--muted);margin:2px 0 14px}
 .grid{display:grid;grid-template-columns:repeat(7,1fr);row-gap:6px;font-variant-numeric:tabular-nums lining-nums}
 .grid .dn{font-family:var(--f-display);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-bottom:6px}
-.grid .d{position:relative;font-size:1.02rem;height:34px;display:grid;place-items:center}
+.grid .d{position:relative;font-family:var(--f-display);font-size:1rem;height:34px;display:grid;place-items:center}
 .grid .d.we{color:var(--wine)}
 .grid .d.hit{color:var(--wine);font-weight:500}
 .grid .d.hit svg{position:absolute;inset:-9px -6px;width:calc(100% + 12px);height:calc(100% + 18px);overflow:visible;fill:none;stroke:var(--wine);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -143,7 +140,7 @@ a{color:var(--wine);text-underline-offset:3px;text-decoration-thickness:1px}
 .info h3{font-family:var(--f-display);font-weight:400;letter-spacing:.12em;text-transform:uppercase;font-size:.98rem}
 
 /* ---------- klimat i stroje ---------- */
-.mood{font-family:var(--f-body);font-style:italic;color:var(--wine);font-size:clamp(1.45rem,6vw,1.85rem);line-height:1.35;max-width:24ch;margin:0 auto;text-wrap:balance}
+.mood{font-family:var(--f-body);color:var(--ink);font-size:clamp(1.35rem,5.6vw,1.7rem);line-height:1.45;max-width:26ch;margin:0 auto;text-wrap:balance}
 #klimat .bleed{margin-top:36px;margin-bottom:30px}
 .dress{max-width:36ch;margin:0 auto;font-size:1.3rem;line-height:1.55}
 .palette{--d:clamp(38px,11vw,66px);list-style:none;margin:36px auto 0;padding:0 0 0 calc(var(--d) * .24);display:flex;justify-content:center}
@@ -177,15 +174,13 @@ a{color:var(--wine);text-underline-offset:3px;text-decoration-thickness:1px}
 .info img.bell{width:min(150px,40%);margin:34px 0 4px}
 /* ---------- prezenty ---------- */
 .gift-a{width:min(260px,66%);margin:0 auto 8px}
-.gifts .bleed{margin-bottom:10px}
 .gift-txt{max-width:30ch;margin:0 auto;font-size:clamp(1.25rem,5vw,1.42rem);line-height:1.5}
-.pick{display:inline-block;font-family:var(--f-display);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--paper);background:var(--muted);padding:3px 10px;margin:0 0 18px} /* tymczasowe — usunąć po wyborze */
+
 .info img.bus{width:min(280px,82%);margin-bottom:8px}
 .info h3{margin:6px 0 0}
 .info p{margin:0}
-.flowers{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:0;max-width:420px;margin:10px auto -6px;padding:0 30px}
-.flowers .b1{transform:rotate(-9deg) translateX(10%)}
-.flowers .b2{transform:rotate(9deg) translateX(-10%)}
+.flowers{max-width:480px;margin:10px auto -6px;padding:0 24px}
+.flowers img{width:100%}
 /* „Drodzy Goście” */
 .welcome .script{font-size:clamp(3.2rem,14vw,4.3rem)}
 .welcome .lead{font-size:clamp(1.25rem,5vw,1.42rem);max-width:36ch}
@@ -205,13 +200,13 @@ textarea{min-height:80px;resize:vertical;border:1px solid rgba(44,27,30,.2);padd
 .choices{display:flex;flex-wrap:wrap;gap:8px}
 .choice{position:relative}
 .choice input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer;width:100%;height:100%}
-.choice span{display:inline-block;padding:9px 16px;border:1px solid rgba(44,27,30,.22);font-size:1.02rem;background:var(--card);transition:background .15s,border-color .15s,color .15s}
+.choice span{display:inline-block;padding:9px 16px;border:1px solid rgba(44,27,30,.22);font-family:var(--f-display);font-size:.98rem;letter-spacing:.02em;background:var(--card);transition:background .15s,border-color .15s,color .15s}
 .choice input:checked + span{background:var(--wine);color:var(--paper);border-color:var(--wine)}
 .choice input:focus-visible + span{outline:2px solid var(--wine);outline-offset:2px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.err{color:var(--wine);font-style:italic;margin:6px 0 0;min-height:1.2em}
+.err{color:var(--wine);margin:6px 0 0;min-height:1.2em}
 .party{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
-.chip{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:.98rem;padding:6px 12px;border:1px solid rgba(44,27,30,.2);background:var(--card);color:var(--ink);cursor:pointer}
+.chip{display:inline-flex;align-items:center;gap:8px;font:inherit;font-family:var(--f-display);font-size:.95rem;padding:6px 12px;border:1px solid rgba(44,27,30,.2);background:var(--card);color:var(--ink);cursor:pointer}
 .chip i{width:8px;height:8px;border-radius:50%;background:rgba(44,27,30,.22)}
 .chip.ok i{background:#5d7a4c}
 .chip.no i{background:var(--muted)}
@@ -222,9 +217,9 @@ textarea{min-height:80px;resize:vertical;border:1px solid rgba(44,27,30,.2);padd
 .ask .row{justify-content:center}
 .summary{list-style:none;padding:0;margin:0 0 20px}
 .summary li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:14px 0;border-bottom:1px dashed var(--line)}
-.summary b{font-weight:500;font-size:1.15rem}
+.summary b{font-family:var(--f-display);font-weight:400;font-size:1.1rem}
 .summary .det{grid-column:1/-1;color:var(--muted);font-size:1rem}
-.linkbtn{background:none;border:0;color:var(--wine);font:inherit;font-style:italic;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:0}
+.linkbtn{background:none;border:0;color:var(--wine);font:inherit;font-family:var(--f-display);cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:0}
 
 /* ---------- kontakt + finał ---------- */
 .contacts{display:grid;gap:34px;justify-content:center;margin-top:8px}
@@ -300,7 +295,6 @@ textarea{min-height:80px;resize:vertical;border:1px solid rgba(44,27,30,.2);padd
     <p class="palnote rv"><svg viewBox="0 0 46 34" aria-hidden="true"><path d="M42 30C30 31 17 26 12 15C10 11 9 7 9 3"/><path d="M3 9L9 2.5L14.5 9.5"/></svg><span>nasze propozycje kolorów<br><small>inspiracja, nie obowiązek</small></span></p>
   </section>
 
-  <div class="rule"><img src="assets/img/monogram.webp" alt=""></div>
 
   <!-- ============ PLAN DNIA ============ -->
   <section class="sec" id="plan">
@@ -318,38 +312,28 @@ textarea{min-height:80px;resize:vertical;border:1px solid rgba(44,27,30,.2);padd
       <h2 class="script">Dojazd i nocleg</h2>
     </div>
     <div class="info">
-      <img class="bus scene rvi" src="assets/img/bus.webp" alt="" width="640" height="394" loading="lazy">
+      <img class="bus scene rvi" src="assets/img/bus.webp" alt="" width="640" height="396" loading="lazy">
       <h3>Dojazd</h3>
       <p>Na miejsce dojeżdżacie we własnym zakresie — na miejscu czeka duży parking.</p>
       <h3 style="margin-top:30px">Powrót</h3>
       <p>Po weselu organizujemy transport powrotny do centrum Lublina. Jeśli chcecie z niego skorzystać, zaznaczcie to w formularzu.</p>
-      <img class="bell scene rvi" src="assets/img/dzwonek.webp" alt="" width="400" height="266" loading="lazy">
+      <img class="bell scene rvi" src="assets/img/dzwonek.webp" alt="" width="400" height="253" loading="lazy">
       <h3>Nocleg</h3>
       <p>Chcecie zostać na noc? Chętnie pomożemy znaleźć i zarezerwować nocleg w okolicy.</p>
     </div>
   </section>
 
-  <!-- ============ PREZENTY — DWIE WERSJE DO WYBORU (A: parasol, B: sznurek z praniem) ============ -->
+  <!-- ============ PREZENTY ============ -->
   <section class="sec gifts" id="prezenty" style="padding-top:20px">
-    <p class="pick">wersja A</p>
     <img class="gift-a scene rvi" src="assets/img/parasol.webp" alt="" width="640" height="691" loading="lazy">
     <div class="rv">
-      <h2 class="script">Prezenty</h2>
-      <p class="gift-txt">Zamiast tradycyjnych prezentów z przyjemnością przyjmiemy wsparcie na naszą wspólną podróż poślubną.</p>
-    </div>
-  </section>
-  <section class="sec gifts" style="padding-top:20px">
-    <p class="pick">wersja B</p>
-    <img class="bleed scene rvi" src="assets/img/sznurek.webp" alt="" width="1100" height="480" loading="lazy">
-    <div class="rv">
-      <h2 class="script">Prezenty</h2>
-      <p class="gift-txt">Zamiast tradycyjnych prezentów z przyjemnością przyjmiemy wsparcie na naszą wspólną podróż poślubną.</p>
+      <h2 class="script">Pakujemy walizki!</h2>
+      <p class="gift-txt">Najważniejsze, że będziecie z nami. A jeśli chcecie dorzucić coś od siebie — zbieramy na wspólną podróż poślubną. Koperta zmieści się w walizce lepiej niż serwis obiadowy.</p>
     </div>
   </section>
 
   <div class="flowers" aria-hidden="true">
-    <img class="scene rvi b1" src="assets/img/bukiet_1.webp" alt="" width="640" height="694" loading="lazy">
-    <img class="scene rvi b2" src="assets/img/bukiet_2.webp" alt="" width="640" height="763" loading="lazy">
+    <img class="scene rvi" src="assets/img/stol_swiece.webp" alt="" width="960" height="669" loading="lazy">
   </div>
 
   <!-- ============ RSVP ============ -->

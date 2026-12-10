@@ -9,14 +9,16 @@ INK = (0x7A, 0x24, 0x34)
 # Sceny są „spłaszczane” na białe tło (3x mniejsze pliki niż z przezroczystością);
 # na stronie mają mix-blend-mode: multiply, więc biel znika na papierze.
 MAP = {
-    9:  ('ceremonia', 1000, 70), 10: ('stodola', 1000, 70), 11: ('bus', 640, 75),
+    9:  ('ceremonia', 1000, 70), 10: ('stodola', 1000, 70),  # 11 (stary bus) zastąpiony przez 31
     12: ('bar', 720, 70), 13: ('wrota', 1000, 70), 14: ('sala_lampki', 720, 70),
     15: ('kwiaty_beczka', 640, 70), 16: ('kwiaty_skrzynia', 640, 70), 17: ('kurtyna', 720, 70),
     18: ('sala', 1100, 70),
     20: ('monogram', 640, 90), 21: ('wieza_wisnie', 640, 72), 22: ('tort', 640, 72),
     23: ('bukiet_1', 640, 70), 24: ('bukiet_2', 640, 70),
     2: ('kieliszek', 480, 85), 5: ('butelka', 360, 85),
-    27: ('dzwonek', 400, 80), 28: ('parasol', 640, 75), 29: ('sznurek', 1100, 75),
+    30: ('dzwonek', 400, 80), 31: ('bus', 640, 75),  # 27 (stary dzwonek) zastąpiony przez 30
+    28: ('parasol', 640, 75), 29: ('sznurek', 1100, 75),
+    32: ('stol_swiece', 960, 72),
 }
 ONLY = {int(x) for x in sys.argv[3:]}  # opcjonalnie: tylko wybrane numery
 KEEP_ALPHA = {'monogram', 'kieliszek', 'butelka'}  # obracane / nakładane na linię
